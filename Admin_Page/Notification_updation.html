@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Admin Notification Update</title>
+ <link rel="stylesheet" href="Notification_updation.css">
+</head>
+
+<body>
+
+<div class="glass-background">
+<h2>Post New Notification</h2>
+
+ <label for="message">Notification Content:</label>
+ <textarea id="message" rows="6" placeholder="Enter full notification info here" required></textarea>
+
+ <label for="link">Optional Link (Will show as button on user page):</label>
+ <input type="url" id="link" placeholder="https://example.com">
+
+ <button onclick="saveNotification()">Save Notification</button>
+</div>
+<script>
+    function saveNotification() {
+        const message = document.getElementById('message').value.trim();
+        const link = document.getElementById('link').value.trim();
+
+        if (!message) {
+            alert("Notification content is required.");
+            return;
+        }
+
+        const newNotification = {
+            content: message,
+            link: link || ""
+        };
+
+        const existing = JSON.parse(localStorage.getItem('notification_data')) || [];
+        existing.push(newNotification);
+
+        localStorage.setItem('notification_data', JSON.stringify(existing));
+        alert("Notification saved successfully!");
+
+        document.getElementById('message').value = '';
+        document.getElementById('link').value = '';
+    }
+</script>
+</body>
+</html>

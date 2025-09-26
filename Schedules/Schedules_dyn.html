@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>All Tournaments Schedule</title>
+    <link rel="stylesheet" href="Schedules.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="navbar-container">
+        <div class="navbar-section navbar-left">
+            <div class="navbar-title">
+                KRIDA VERSE
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+
+        <div class="navbar-section navbar-center">
+            <div class="Nav-links">
+                <a href="../home/index.html">Home</a>
+                <a href="../Registration/registration.html">Registration</a>
+                <a href="../Schedules/Schedules_dyn.html">Schedule</a>
+                <a href="../Live_scores/live_score_graph.html">Live Score</a>
+                <a href="../ContactUs/contactus.html">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="navbar-section navbar-right nav-icons">
+            <div class="notification-dropdown">
+                <span class="icon" id="bell-icon"><i class="fa-solid fa-bell"></i></span>
+                <div class="dropdown-menu" id="notification-dropdown-menu">
+                    </div>
+            </div>
+            <div class="profile-dropdown">
+                <span class="icon" id="profile-icon"><i class="fa-solid fa-user"></i></span>
+                <div class="dropdown-menu" id="dropdown-menu">
+                    <a href="../dashboard/dashboard.html">Dashboard</a>
+                    <a href="../login/login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <header class="navbar">
+        <div class="logo">Sports Schedules</div>
+        <nav id="navLinks" class="nav-links">
+            </nav>
+    </header>
+    
+    <section class="schedule-section">
+        <h2 id="scheduleTitle">Select a tournament to view schedule</h2>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Team 1</th>
+                    <th>Team 2</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody">
+            </tbody>
+        </table>
+    </section>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        const hamburger = document.querySelector('.hamburger');
+        const navLinksSection = document.querySelector('.navbar-center');
+        const profileIcon = document.getElementById('profile-icon');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const bellIcon = document.getElementById('bell-icon');
+        const notificationDropdownMenu = document.getElementById('notification-dropdown-menu');
+
+       
+        hamburger.addEventListener('click', () => {
+            navLinksSection.classList.toggle('active');
+        });
+
+       
+        profileIcon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('show');
+            if (notificationDropdownMenu.classList.contains('show')) {
+                notificationDropdownMenu.classList.remove('show');
+            }
+        });
+
+        bellIcon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            populateNotifications();
+            notificationDropdownMenu.classList.toggle('show');
+            if (dropdownMenu.classList.contains('show')) {
+                dropdownMenu.classList.remove('show');
+            }
+        });
+
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('.profile-dropdown')) {
+                if (dropdownMenu.classList.contains('show')) {
+                    dropdownMenu.classList.remove('show');
+                }
+            }
+            if (!e.target.closest('.notification-dropdown')) {
+                if (notificationDropdownMenu.classList.contains('show')) {
+                    notificationDropdownMenu.classList.remove('show');
+                }
+            }
+        });
+
+        const tournaments = JSON.parse(localStorage.getItem("tournaments")) || {};
+        const navLinks = document.getElementById("navLinks");
+        const scheduleTitle = document.getElementById("scheduleTitle");
+        const scheduleBody = document.getElementById("scheduleBody");
+
+        Object.keys(tournaments).forEach((tournamentName, index) => {
+            const link = document.createElement("a");
+            link.href = "#";
+            link.textContent = tournamentName;
+            if (index === 0) link.classList.add("active");
+
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                document.querySelectorAll("#navLinks a").forEach(a => a.classList.remove("active"));
+                link.classList.add("active");
+                loadSchedule(tournamentName);
+            });
+            navLinks.appendChild(link);
+        });
+
+        function loadSchedule(tournamentName) {
+            const matches = tournaments[tournamentName] || [];
+            scheduleTitle.textContent = `${tournamentName} - Match Schedule`;
+
+            scheduleBody.innerHTML = matches.length === 0
+                ? `<tr><td colspan="5" style="color: #aaa;">No matches scheduled.</td></tr>`
+                : matches.map((match, index) => `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${match.team1}</td>
+                        <td>${match.team2}</td>
+                        <td>${formatDate(match.date)}</td>
+                        <td>${formatTime(match.time)}</td>
+                    </tr>
+                `).join('');
+        }
+
+        function formatDate(dateStr) {
+            const options = { day: '2-digit', month: 'short', year: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('en-GB', options);
+        }
+
+        function formatTime(timeStr) {
+            const [hour, minute] = timeStr.split(":");
+            const date = new Date();
+            date.setHours(hour, minute);
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        const firstTournament = Object.keys(tournaments)[0];
+        if (firstTournament) loadSchedule(firstTournament);
+        
+        function populateNotifications() {
+            const notificationsDataString = localStorage.getItem('notification_data');
+            notificationDropdownMenu.innerHTML = ''; 
+
+            if (notificationsDataString) {
+                try {
+                    const notifications = JSON.parse(notificationsDataString);
+                    if (Array.isArray(notifications) && notifications.length > 0) {
+                        notifications.forEach(notification => {
+                            const a = document.createElement('a');
+                            a.href = notification.link;
+                            a.textContent = notification.content;
+                            a.classList.add('dropdown-item');
+                            a.target = '_blank';
+                            notificationDropdownMenu.appendChild(a);
+                        });
+                    } else {
+                        const a = document.createElement('a');
+                        a.textContent = 'No new notifications.';
+                        a.classList.add('no-notifications');
+                        a.href = '#';
+                        notificationDropdownMenu.appendChild(a);
+                    }
+                } catch (e) {
+                    console.error('Error parsing notification_data from localStorage:', e);
+                    const a = document.createElement('a');
+                    a.textContent = 'Error loading notifications.';
+                    a.classList.add('no-notifications');
+                    a.href = '#';
+                    notificationDropdownMenu.appendChild(a);
+                }
+            } else {
+                const a = document.createElement('a');
+                a.textContent = 'No new notifications.';
+                a.classList.add('no-notifications');
+                a.href = '#';
+                notificationDropdownMenu.appendChild(a);
+            }
+        }
+    });
+    </script>
+</body>
+</html>

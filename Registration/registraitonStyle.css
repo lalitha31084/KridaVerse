@@ -1,0 +1,252 @@
+    body{
+        background: linear-gradient(to right,#0D1117,#1E293b);
+    }
+    body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: black;
+            min-height: 200vh; /* For scrolling effect */
+            color: #cad2c5;
+        }
+
+        /* Navbar container to hold the three bars */
+        .navbar-container {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between; /* Pushes the three bars to the ends */
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        /* Common styles for all three bars */
+        .navbar-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            padding: 15px 30px;
+            flex-grow: 0; /* Important: Prevents sections from expanding */
+        }
+
+        /* Individual section layouts */
+        .navbar-left {
+            justify-content: flex-start;
+            white-space: nowrap;
+        }
+
+        .navbar-center {
+            justify-content: center;
+        }
+
+        .navbar-right {
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .navbar-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #FF6B6B, #556270);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #cad2c5;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-icons .icon {
+            font-size: 20px;
+            color: #cad2c5;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-icons .icon:hover {
+            color: #fff;
+        }
+
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 15px); /* Position it below the icon */
+            right: 0;
+            width: 150px;
+            background-color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            padding: 10px 0;
+            display: none; /* Initially hidden */
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .dropdown-menu.show {
+            display: flex;
+        }
+
+        .dropdown-menu a {
+            text-decoration: none;
+            color: #cad2c5;
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hamburger menu for mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #cad2c5;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Mobile styles */
+            @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 10px;
+                width: 95%;
+                top: 10px;
+            }
+
+            .navbar-section {
+                width: 100%;
+                justify-content: space-between;
+                padding: 10px 20px;
+                flex-grow: 1; /* Allow sections to grow on mobile */
+            }
+
+            .navbar-center {
+                position: relative;
+                overflow: hidden;
+                height: 0;
+                padding: 0;
+                transition: height 0.3s ease, padding 0.3s ease;
+            }
+            
+            .navbar-center.active {
+                height: auto;
+                padding: 10px 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .hamburger {
+                display: flex; /* Show hamburger on mobile */
+            }
+            
+            .navbar-left {
+                justify-content: space-between; /* Move title and hamburger apart */
+            }
+
+            .navbar-title {
+                font-size: 22px;
+            }
+        }
+    /* For this code add a js code so that in the bell icon it should have a drop down where the values should be the values in the array in the local storage name notification_data it has two values one is the content and other is the link if the content is clicked then it should go to link  */
+    .header {
+    height: 100px;
+    width: 100%;
+    padding: 70px;
+    background-color: #161b22;
+    justify-content: center; 
+    align-items: center;     
+    }
+
+    h1{
+        padding: 25px;
+        text-align: center;
+        color: #58A6FF;
+    }
+    .cards-container{
+    height:100vh;
+    width:700px;
+    margin: 20px auto 0 auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap:wrap;
+    justify-content: space-evenly;
+    height: auto;
+    width:90svw;
+    gap:20px;
+    height:60svh;
+    }
+    .card{
+        font-size: 16px;
+        background: #161B22;
+        color:#94a3b8;
+        line-height: 30px;
+        border-radius: 16px;
+        border: 0px solid ;
+        width:400px;
+        height:200px;
+        padding:10px;
+        margin: 10px;
+        box-shadow: 0 3px 10px #466f9e;
+        transition: transform 0.3s;
+    }
+    .card:hover{
+        transform:translateY(-4px);
+        border:2px solid #466f9e;
+        /* opacity: 50px; */
+    }
+    .card h2{
+        color:#58A6FF;
+        text-align:center;
+
+    }
+    label{
+        font-weight: 700;
+    }
+    .cards-container a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    }

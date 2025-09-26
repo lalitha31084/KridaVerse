@@ -1,0 +1,90 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(to right,#0D1117,#1E293B);
+  font-family:Roboto;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  width: 100%;
+  background:#161b22;
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #58a6ff;
+}
+
+.flash-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.flash-form label {
+  font-size: 1.1rem;
+  color:#f1f5f9;
+}
+
+.flash-form textarea {
+  height: 150px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color:#f1f5f9;
+  resize: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+.flash-form textarea::placeholder {
+  color:#94a3b8;
+}
+
+.flash-form button {
+  align-self: flex-end;
+  padding: 10px 25px;
+  font-size: 1rem;
+  background-color:#238636;
+  border: none;
+  border-radius: 8px;
+  color:white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.flash-form button:hover {
+  background-color: #5690d3;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .flash-form button {
+    width: 100%;
+  }
+}

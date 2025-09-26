@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Live Dashboards</title>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link rel="stylesheet" href="live_score_graph.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="navbar-container">
+        <div class="navbar-section navbar-left">
+            <div class="navbar-title">
+                KRIDA VERSE
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+
+        <div class="navbar-section navbar-center">
+            <div class="nav-links">
+                <a href="../home/index.html">Home</a>
+                <a href="../Registration/registration.html">Registration</a>
+                <a href="../Schedules/Schedules_dyn.html">Schedule</a>
+                <a href="../Live_scores/live_score_graph.html">Live Score</a>
+                <a href="../ContactUs/contactus.html">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="navbar-section navbar-right nav-icons">
+            <div class="notification-dropdown">
+                <span class="icon" id="bell-icon"><i class="fa-solid fa-bell"></i></span>
+                <div class="dropdown-menu" id="notification-dropdown-menu">
+                    </div>
+            </div>
+            <div class="profile-dropdown">
+                <span class="icon" id="profile-icon"><i class="fa-solid fa-user"></i></span>
+                <div class="dropdown-menu" id="dropdown-menu">
+                    <a href="#">Dashboard</a>
+                    <a href="#">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button onclick="prevSlide()">←</button>
+        <button onclick="nextSlide()">→</button>
+    </div>
+
+    <div class="slider-wrapper">
+        <div class="slider-container" id="slider">
+        </div>
+    </div>
+</body>
+<script src="Live_score_graph.js"></script>
+</html>
